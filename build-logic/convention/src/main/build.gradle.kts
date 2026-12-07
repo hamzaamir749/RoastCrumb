@@ -1,0 +1,12 @@
+import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.`kotlin-dsl`
+
+plugins {
+    `kotlin-dsl`
+}
+
+group = "com.roastcrumb.buildlogic"
+
+dependencies {
+    compileOnly()
+}
