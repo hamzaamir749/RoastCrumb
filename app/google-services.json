@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1014292863970",
+    "project_id": "roastcrumb",
+    "storage_bucket": "roastcrumb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1014292863970:android:fe741da92648c6ce12f7bb",
+        "android_client_info": {
+          "package_name": "com.roastcrumb"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAd3Fs9xqxd05KlNegCWP8GriN1pMReANM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

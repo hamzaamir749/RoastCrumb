@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="25" />
+    <bytecodeTargetLevel target="25">
+      <module name="Roast_&amp;_Crumb.app" target="25" />
+      <module name="Roast_&amp;_Crumb.auth.data" target="25" />
+      <module name="Roast_&amp;_Crumb.auth.presentation" target="25" />
+      <module name="Roast_&amp;_Crumb.core.data" target="25" />
+      <module name="Roast_&amp;_Crumb.core.database" target="25" />
+      <module name="Roast_&amp;_Crumb.core.presentation.designsystem" target="25" />
+      <module name="Roast_&amp;_Crumb.core.presentation.ui" target="25" />
+      <module name="Roast_&amp;_Crumb.features.auth.data" target="25" />
+      <module name="Roast_&amp;_Crumb.features.auth.presentation" target="25" />
+      <module name="Roast_&amp;_Crumb.features.shop.data" target="25" />
+      <module name="Roast_&amp;_Crumb.features.shop.presentation" target="25" />
+    </bytecodeTargetLevel>
   </component>
 </project>

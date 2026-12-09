@@ -1,12 +1,10 @@
+rootProject.name = "RoastCrumb"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
-        google {
-            content {
-                includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("com\\.google.*")
-                includeGroupByRegex("androidx.*")
-            }
-        }
+        google()
         mavenCentral()
         gradlePluginPortal()
     }
@@ -22,6 +20,18 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Roast & Crumb"
+
+
+
 include(":app")
- 
+include(":core:domain")
+include(":core:data")
+include(":core:database")
+include(":features:auth:data")
+include(":features:auth:domain")
+include(":features:auth:presentation")
+include(":core:presentation:designsystem")
+include(":core:presentation:ui")
+include(":features:shop:domain")
+include(":features:shop:data")
+include(":features:shop:presentation")
