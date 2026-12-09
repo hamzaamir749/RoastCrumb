@@ -12,15 +12,20 @@ kotlin = "2.5.0"
 composeBom = "2026.12.00"
 materialIconsExtended = "1.7.8"
 coreSplashscreen = "1.2.0"
-coilCompose = "2.7.0"
+coil = "3.7.0"
 kotlinx-serialization = "1.13.0"
 coroutines = "1.11.0"
-ksp = "2.3.4"
+ksp = "2.3.11"
 room-version = "3.0.3"
 hilt-dagger = "2.61"
 hilt-navigation = "1.4.0"
 navigation-three = "1.2.2"
-
+appcompat = "1.8.0"
+material = "1.14.0"
+timber = "5.0.1"
+firebase-plugin-version = "4.6.0"
+firebase-version = "35.2.0"
+desugar-jdk-libs = "2.1.5"
 
 # Project versions
 projectApplicationId = "com.roastcrumb"
@@ -28,7 +33,9 @@ projectVersionName = "1.0"
 projectMinSdkVersion = "25"
 projectTargetSdkVersion = "37"
 projectCompileSdkVersion = "37"
+projectCompileSdkMinor = "2"
 projectVersionCode = "1"
+
 
 [libraries]
 
@@ -39,8 +46,9 @@ androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecyc
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation-three" }
 androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "navigation-three" }
-
-
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
 
 # Compose Dependencies
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
@@ -59,20 +67,27 @@ kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-c
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines" }
 
 # Image Loading
-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
+coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 
 # Hilt Dagger
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt-dagger" }
 hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hilt-navigation" }
 
+# Firebase
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-version" }
+
+# Logging
+timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+
+
 # Room Db
-androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room-version" }
-androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room-version" }
+room-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room-version" }
 
 
 
 # Ksp Compiler
-androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room-version" }
+room-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room-version" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt-dagger" }
 
 # Testing
@@ -88,7 +103,11 @@ android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", ver
 android-tools-common = { group = "com.android.tools", name = "common", version.ref = "android-tools" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
-room-gradlePlugin = { group = "androidx.room", name = "room-gradle-plugin", version.ref = "room-version" }
+room-gradlePlugin = { group = "androidx.room3", name = "room3-gradle-plugin", version.ref = "room-version" }
+firebase-google-gradlePlugin = { group = "com.google.gms", name = "google-services", version.ref = "firebase-plugin-version" }
+hilt-gradlePlugin = { group = "com.google.dagger", name = "hilt-android-gradle-plugin", version.ref = "hilt-dagger" }
+
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -96,9 +115,22 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-room = { id = "androidx.room", version.ref = "room-version" }
+room = { id = "androidx.room3", version.ref = "room-version" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jvm-version" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt-dagger" }
+firebase-google = { id = "com.google.gms.google-services", version.ref = "firebase-plugin-version" }
+
+# Buildlogic-Conventions
+roastcrumb-android-application = { id = "roastcrumb.android.application", version = "unspecified" }
+roastcrumb-android-application-compose = { id = "roastcrumb.android.application.compose", version = "unspecified" }
+roastcrumb-android-library = { id = "roastcrumb.android.library", version = "unspecified" }
+roastcrumb-android-library-compose = { id = "roastcrumb.android.library.compose", version = "unspecified" }
+roastcrumb-android-feature-ui = { id = "roastcrumb.android.feature.ui", version = "unspecified" }
+roastcrumb-android-room = { id = "roastcrumb.android.room", version = "unspecified" }
+roastcrumb-android-hilt = { id = "roastcrumb.android.hilt", version = "unspecified" }
+roastcrumb-android-firebase = { id = "roastcrumb.android.firebase", version = "unspecified" }
+roastcrumb-jvm-library = { id = "roastcrumb.jvm.library", version = "unspecified" }
 
 
 [bundles]
@@ -111,5 +143,24 @@ compose = [
     "androidx-compose-ui-graphics",
     "androidx-compose-ui-tooling-preview",
     "androidx-material-icons-extended"
+]
+compose-debug = [
+    "androidx-compose-ui-tooling",
+    "androidx-compose-ui-test-manifest",
+]
+
+navigation = [
+    "androidx-navigation3-runtime",
+    "androidx-navigation3-ui"
+]
+
+hilt = [
+    "hilt-android",
+    "hilt-navigation-compose"
+]
+
+coil = [
+    "coil-compose",
+    "coil-network-okhttp"
 ]
 
